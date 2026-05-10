@@ -9,7 +9,8 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 WORKDIR /app
 
 # Copy dependency files first (layer caching)
-COPY pyproject.toml uv.lock ./
+# README.md is needed because hatchling validates it during build
+COPY pyproject.toml uv.lock README.md ./
 
 # Install production dependencies only
 RUN uv sync --no-dev --frozen
