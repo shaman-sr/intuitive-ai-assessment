@@ -9,11 +9,10 @@ Creates and configures the FastAPI app with:
 - OpenAPI documentation metadata
 """
 
-from contextlib import asynccontextmanager
 from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from fastapi.openapi.models import APIKey, APIKeyIn, SecurityScheme
 
 from vm_manager.core.config import get_settings
 from vm_manager.core.logging import setup_logging

@@ -7,17 +7,16 @@ OpenAPI documentation generation.
 """
 
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
-
 
 # ──────────────────────────────────────────────
 # Enums
 # ──────────────────────────────────────────────
 
 
-class VMAction(str, Enum):
+class VMAction(StrEnum):
     """Valid VM lifecycle actions."""
 
     START = "start"
@@ -32,14 +31,14 @@ class VMAction(str, Enum):
     REBUILD = "rebuild"
 
 
-class RebootType(str, Enum):
+class RebootType(StrEnum):
     """Reboot type options."""
 
     SOFT = "SOFT"
     HARD = "HARD"
 
 
-class VMStatus(str, Enum):
+class VMStatus(StrEnum):
     """VM lifecycle states (mirrors OpenStack Nova)."""
 
     BUILD = "BUILD"

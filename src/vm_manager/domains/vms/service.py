@@ -13,7 +13,7 @@ SQL (that's the repository's job) or cloud APIs (that's the provider's job).
 
 from vm_manager.core.exceptions import VMNotFoundError
 from vm_manager.core.logging import get_logger
-from vm_manager.domains.vms.models import ActionLog, VM
+from vm_manager.domains.vms.models import VM, ActionLog
 from vm_manager.domains.vms.repository import VMRepository
 from vm_manager.domains.vms.schemas import VMActionRequest, VMCreateRequest, VMMetadataUpdateRequest
 from vm_manager.domains.vms.state_machine import validate_transition

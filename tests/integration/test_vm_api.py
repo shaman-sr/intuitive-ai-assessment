@@ -1,6 +1,5 @@
 """Integration tests — full HTTP request/response cycles."""
 
-import pytest
 from httpx import AsyncClient
 
 

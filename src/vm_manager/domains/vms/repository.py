@@ -11,7 +11,7 @@ from datetime import UTC, datetime
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from vm_manager.domains.vms.models import ActionLog, VM
+from vm_manager.domains.vms.models import VM, ActionLog
 
 
 class VMRepository:

@@ -49,6 +49,11 @@ select = [
     "SIM",  # simplify
 ]
 
+[tool.ruff.lint.per-file-ignores]
+# B008: Depends() in default args is the official FastAPI pattern
+"**/router.py" = ["B008"]
+"**/conftest.py" = ["B008"]
+
 [tool.mypy]
 python_version = "3.12"
 strict = true
