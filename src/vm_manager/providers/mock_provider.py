@@ -189,10 +189,11 @@ class MockProvider(CloudProvider):
         if not instance:
             return ProviderStatus(vm_state="UNKNOWN")
 
+        power_state_raw = instance.get("power_state", 0)
         return ProviderStatus(
             vm_state=str(instance.get("status", "UNKNOWN")),
-            task_state=instance.get("task_state"),  # type: ignore[arg-type]
-            power_state=int(instance.get("power_state", 0)),
+            task_state=str(instance["task_state"]) if instance.get("task_state") else None,
+            power_state=int(power_state_raw) if power_state_raw is not None else 0,
             ip_address=str(instance.get("ip_address", "")),
         )
 

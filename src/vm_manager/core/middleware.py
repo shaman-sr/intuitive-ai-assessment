@@ -8,6 +8,7 @@ Middleware for cross-cutting concerns.
 
 import time
 import uuid
+from collections.abc import Awaitable, Callable
 
 from fastapi import FastAPI, Request, Response, status
 from fastapi.responses import JSONResponse
@@ -32,7 +33,9 @@ def register_middleware(app: FastAPI) -> None:
     """Register all middleware on the FastAPI application."""
 
     @app.middleware("http")
-    async def request_id_middleware(request: Request, call_next) -> Response:  # type: ignore[no-untyped-def]
+    async def request_id_middleware(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
         """Attach a unique request ID to every request/response."""
         request_id = request.headers.get("X-Request-ID", str(uuid.uuid4()))
         request.state.request_id = request_id
@@ -55,7 +58,9 @@ def register_middleware(app: FastAPI) -> None:
         return response
 
     @app.middleware("http")
-    async def auth_middleware(request: Request, call_next) -> Response:  # type: ignore[no-untyped-def]
+    async def auth_middleware(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
         """
         Validate API key from X-API-Key header.
 
@@ -70,7 +75,7 @@ def register_middleware(app: FastAPI) -> None:
 
         # Skip auth for exempt paths (health check, docs)
         if request.url.path in AUTH_EXEMPT_PATHS:
-            return await call_next(request)  # type: ignore[return-value]
+            return await call_next(request)
 
         api_key = request.headers.get("X-API-Key")
         if not api_key or api_key != settings.API_KEY:
@@ -83,7 +88,7 @@ def register_middleware(app: FastAPI) -> None:
                 },
             )
 
-        return await call_next(request)  # type: ignore[return-value]
+        return await call_next(request)
 
 
 def register_exception_handlers(app: FastAPI) -> None:

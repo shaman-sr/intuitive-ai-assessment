@@ -9,22 +9,27 @@ Provides:
 
 from collections.abc import AsyncGenerator
 
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 
 from vm_manager.core.config import get_settings
 from vm_manager.db.base import Base
 
 # Module-level engine and session factory (initialized on first call)
-_engine = None
-_async_session_factory = None
+_engine: AsyncEngine | None = None
+_async_session_factory: async_sessionmaker[AsyncSession] | None = None
 
 
-def get_engine():  # type: ignore[no-untyped-def]
+def get_engine() -> AsyncEngine:
     """Get or create the async SQLAlchemy engine."""
     global _engine
     if _engine is None:
         settings = get_settings()
-        connect_args = {}
+        connect_args: dict[str, bool] = {}
 
         # SQLite requires check_same_thread=False for async
         if settings.DATABASE_URL.startswith("sqlite"):

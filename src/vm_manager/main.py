@@ -13,6 +13,7 @@ from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.openapi.utils import get_openapi
 
 from vm_manager.core.config import get_settings
 from vm_manager.core.logging import setup_logging
@@ -63,8 +64,9 @@ def create_app() -> FastAPI:
     app.include_router(vm_router)
 
     # Custom OpenAPI schema to include API Key authentication in Swagger UI
-    from fastapi.openapi.utils import get_openapi
-    def custom_openapi():
+    from typing import Any
+
+    def custom_openapi() -> dict[str, Any]:
         if app.openapi_schema:
             return app.openapi_schema
         openapi_schema = get_openapi(
@@ -87,7 +89,7 @@ def create_app() -> FastAPI:
         app.openapi_schema = openapi_schema
         return app.openapi_schema
 
-    app.openapi = custom_openapi
+    app.openapi = custom_openapi  # type: ignore[method-assign]
 
     return app
 

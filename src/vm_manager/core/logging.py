@@ -43,4 +43,5 @@ def setup_logging(log_level: str = "INFO") -> None:
 
 def get_logger(name: str | None = None) -> structlog.stdlib.BoundLogger:
     """Get a structured logger instance."""
-    return structlog.get_logger(name)  # type: ignore[return-value]
+    logger: structlog.stdlib.BoundLogger = structlog.get_logger(name)
+    return logger
